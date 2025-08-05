@@ -13,7 +13,7 @@ export default function Navbar() {
   const currentUser = useSelector((state: RootState) => state.auth.currentUser);
   const users = useSelector((state: RootState) => state.auth.users);
   const dispatch = useDispatch<AppDispatch>();
-const router = useRouter();
+  const router = useRouter();
   const [isAdmin, setIsAdmin] = useState(false);
 
   useEffect(() => {
@@ -28,9 +28,9 @@ const router = useRouter();
 
   return (
     <nav className="bg-gray-900 text-white px-6 py-3 flex justify-between items-center">
-      <Link href="/" className="text-xl font-bold">
+      <Link href="/" className="text-base sm:text-xl font-bold">
         <div className="flex items-center gap-1">
-          <FaBookMedical />
+          <FaBookMedical className="text-lg sm:text-xl" />
           Blog App
         </div>
       </Link>
@@ -38,9 +38,12 @@ const router = useRouter();
       <div className="flex items-center gap-4">
         {currentUser ? (
           <>
-            <Link href="/posts/create" className="hover:underline">
-              <div className="flex items-center gap-1">
-                <FaPlusCircle size={15} />
+            <Link
+              href="/posts/create"
+              className="text-sm sm:text-base hover:underline"
+            >
+              <div className="flex items-center gap-0.5 sm:gap-1">
+                <FaPlusCircle className="text-sm sm:text-base" />
                 New Post
               </div>
             </Link>
